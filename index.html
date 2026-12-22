@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#20243d">
+  <title>FocusFlow — Study workspace</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brandmark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 26 20 9h10L18 26z"/><path d="M15 31 27 14h7L22 31z" opacity=".6"/></svg></span><span>FocusFlow<small>STUDY WORKSPACE</small></span></div>
+      <div class="navlabel">WORKSPACE</div>
+      <nav aria-label="Main navigation">
+        <button class="nav active" data-view="dashboard"><span data-icon="dashboard"></span>Dashboard</button>
+        <button class="nav" data-view="tasks"><span data-icon="tasks"></span>Task library</button>
+        <button class="nav" data-view="planner"><span data-icon="calendar"></span>Study planner</button>
+        <button class="nav" data-view="insights"><span data-icon="chart"></span>Insights</button>
+      </nav>
+      <div class="navlabel">PREFERENCES</div>
+      <nav><button class="nav" id="settingsBtn"><span data-icon="settings"></span>Availability</button><button class="nav mobiletimer" id="mobileTimer"><span data-icon="timer"></span>Focus timer</button></nav>
+      <div class="sidebottom">
+        <div class="timerbox">
+          <div class="timerhead"><span data-icon="timer"></span> Focus timer</div>
+          <div id="sideTime" class="sidetime">25:00</div>
+          <button id="timerOpen" class="sidebutton">Open timer <span data-icon="arrow"></span></button>
+        </div>
+        <div class="workspace"><span class="avatar">S</span><span><b>Student workspace</b><small><i></i> Saved locally</small></span></div>
+      </div>
+    </aside>
+    <div class="maincol">
+      <header class="topbar">
+        <div class="crumb"><span>Workspace</span><span class="chev">/</span><b id="crumbPage">Dashboard</b></div>
+        <div class="topactions"><span id="dateBadge" class="datebadge"></span><button class="iconbtn" id="dataBtn" title="Import or export data" aria-label="Import or export data"><span data-icon="download"></span></button><button class="primary" id="addTop"><span data-icon="plus"></span> Add task</button></div>
+      </header>
+      <main id="content" tabindex="-1"></main>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="taskDialog"><form id="taskForm">
+    <div class="dialoghead"><div><div class="eyebrow">TASK DETAILS</div><h2 id="taskHeading">Add task</h2></div><button type="button" class="iconbtn" data-close="taskDialog" aria-label="Close">×</button></div>
+    <label>Task name<input id="taskTitle" required maxlength="100" placeholder="e.g. Revise chapter 3"></label>
+    <label>Course or subject<input id="taskCourse" required maxlength="60" placeholder="e.g. Mathematics"></label>
+    <div class="formrow"><label>Deadline<input id="taskDue" type="date" required></label><label>Priority<select id="taskPriority"><option value="1">Low</option><option value="2">Medium</option><option value="3">High</option></select></label></div>
+    <label>Focus blocks needed <small>Each block is 25 minutes.</small><input id="taskBlocks" type="number" required min="1" max="100" value="2"></label>
+    <label>Prerequisites <small>Complete these tasks first.</small><div id="depList" class="depbox"></div></label>
+    <p class="formerror" role="alert"></p>
+    <div class="dialogactions"><button type="button" class="danger" id="deleteTask">Delete</button><button class="primary">Save task</button></div>
+  </form></dialog>
+  <dialog id="availabilityDialog"><form id="availabilityForm">
+    <div class="dialoghead"><div><div class="eyebrow">PREFERENCES</div><h2>Study availability</h2></div><button type="button" class="iconbtn" data-close="availabilityDialog" aria-label="Close">×</button></div>
+    <p class="muted">Set a study window and maximum blocks for each day. A 5-minute break separates blocks.</p>
+    <div id="daysForm"></div>
+    <label>Scheduling strategy<select id="strategy"><option value="balanced">Balanced priority and urgency</option><option value="deadline">Earliest deadline first</option></select></label>
+    <p class="formerror" role="alert"></p>
+    <div class="dialogactions"><button class="primary">Save availability</button></div>
+  </form></dialog>
+  <dialog id="timerDialog">
+    <div class="dialoghead"><div><div class="eyebrow">FOCUS SESSION</div><h2>Focus timer</h2></div><button class="iconbtn" data-close="timerDialog" aria-label="Close">×</button></div>
+    <label>Task<select id="timerTask"></select></label>
+    <div class="timerface"><div id="bigTime">25:00</div><small id="timerStatus">Ready to focus</small></div>
+    <div class="dialogactions"><button id="timerReset">Reset</button><button id="timerToggle" class="primary">Start timer</button></div>
+    <button id="timerComplete" class="fullbutton">Mark one block complete</button>
+  </dialog>
+  <dialog id="dataDialog">
+    <div class="dialoghead"><div><div class="eyebrow">WORKSPACE DATA</div><h2>Import &amp; export</h2></div><button class="iconbtn" data-close="dataDialog" aria-label="Close">×</button></div>
+    <p class="muted">Your workspace stays in this browser. Download a backup to move it to another device.</p>
+    <p class="formerror" role="alert"></p>
+    <div class="dataactions"><button id="exportJson">Download workspace JSON</button><button id="importJson">Open workspace JSON</button><button id="exportCsv">Export study plan CSV</button><button id="clearTasks">Start with an empty task list</button><button class="danger" id="resetDemo">Restore sample workspace</button></div>
+    <input id="importFile" type="file" accept=".json,application/json" hidden>
+  </dialog>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
