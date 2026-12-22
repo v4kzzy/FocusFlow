@@ -1,0 +1,12 @@
+{
+  "name": "focusflow-study-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local study planner with deadline-aware scheduling",
+  "scripts": {
+    "test": "node test.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
